@@ -1,0 +1,6 @@
+numpy>=1.24
+networkx>=3.0
+gymnasium>=0.29
+torch>=2.0
+matplotlib>=3.7
+pillow>=9.0

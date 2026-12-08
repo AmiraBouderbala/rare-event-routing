@@ -1,0 +1,1379 @@
+{
+ "shortest_path": [
+  {
+   "pdr": 99.67373572593802,
+   "loss_rate": 0.3262642740619839,
+   "delay_ms": 14.524917727326907,
+   "delay_p95_ms": 28.238328299572558,
+   "throughput_mbps": 18.12287910033442,
+   "recovery_time_ms": 7.51502282665399,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 193,
+   "hops": 2.9083469721767594,
+   "n_packets": 613,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 2
+   }
+  },
+  {
+   "pdr": 98.28178694158076,
+   "loss_rate": 1.7182130584192379,
+   "delay_ms": 14.31043226454874,
+   "delay_p95_ms": 26.495116133707235,
+   "throughput_mbps": 17.353279167296133,
+   "recovery_time_ms": 0.6985910911636614,
+   "incident_loss_rate": 2.1108179419525066,
+   "incident_lost_packets": 8,
+   "n_incident_packets": 379,
+   "hops": 2.826923076923077,
+   "n_packets": 582,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 1,
+    "node_overflow": 9
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.55623239600864,
+   "delay_p95_ms": 27.094706251356637,
+   "throughput_mbps": 17.597234337867487,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 86,
+   "hops": 2.868150684931507,
+   "n_packets": 584,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 97.35915492957747,
+   "loss_rate": 2.640845070422529,
+   "delay_ms": 14.988524776574987,
+   "delay_p95_ms": 28.84964984378057,
+   "throughput_mbps": 16.755609163061873,
+   "recovery_time_ms": 7.632703644811708,
+   "incident_loss_rate": 3.9755351681957185,
+   "incident_lost_packets": 13,
+   "n_incident_packets": 327,
+   "hops": 2.9258589511754067,
+   "n_packets": 568,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_overflow": 9,
+    "node_down": 6
+   }
+  },
+  {
+   "pdr": 99.12739965095986,
+   "loss_rate": 0.872600349040141,
+   "delay_ms": 14.430038999565907,
+   "delay_p95_ms": 27.585610923881717,
+   "throughput_mbps": 17.100785499990632,
+   "recovery_time_ms": 5.749758057048865,
+   "incident_loss_rate": 2.9239766081871346,
+   "incident_lost_packets": 5,
+   "n_incident_packets": 171,
+   "hops": 2.8767605633802815,
+   "n_packets": 573,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_overflow": 2,
+    "node_down": 3
+   }
+  },
+  {
+   "pdr": 99.65517241379311,
+   "loss_rate": 0.3448275862068897,
+   "delay_ms": 14.685997129068959,
+   "delay_p95_ms": 27.605074804859505,
+   "throughput_mbps": 17.3232133581778,
+   "recovery_time_ms": 5.314982871706718,
+   "incident_loss_rate": 0.8771929824561403,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 114,
+   "hops": 2.9238754325259517,
+   "n_packets": 580,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_down": 2
+   }
+  },
+  {
+   "pdr": 97.0873786407767,
+   "loss_rate": 2.9126213592232943,
+   "delay_ms": 15.138572837628981,
+   "delay_p95_ms": 30.485818244164733,
+   "throughput_mbps": 14.950553523368688,
+   "recovery_time_ms": 3.6495025106514944,
+   "incident_loss_rate": 3.0690537084398977,
+   "incident_lost_packets": 12,
+   "n_incident_packets": 391,
+   "hops": 2.876,
+   "n_packets": 515,
+   "n_failures": 4,
+   "loss_causes": {
+    "node_down": 9,
+    "node_overflow": 6
+   }
+  },
+  {
+   "pdr": 99.83108108108108,
+   "loss_rate": 0.1689189189189193,
+   "delay_ms": 14.713992342154505,
+   "delay_p95_ms": 26.982997432849032,
+   "throughput_mbps": 17.509470769239847,
+   "recovery_time_ms": 0.16629630003478724,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 116,
+   "hops": 2.9475465313028764,
+   "n_packets": 592,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 1
+   }
+  },
+  {
+   "pdr": 98.64406779661017,
+   "loss_rate": 1.355932203389827,
+   "delay_ms": 14.588643830977544,
+   "delay_p95_ms": 26.818268600875168,
+   "throughput_mbps": 17.330538139832584,
+   "recovery_time_ms": 4.7882985839920025,
+   "incident_loss_rate": 2.9411764705882355,
+   "incident_lost_packets": 4,
+   "n_incident_packets": 136,
+   "hops": 2.8917525773195876,
+   "n_packets": 590,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 5,
+    "node_overflow": 3
+   }
+  },
+  {
+   "pdr": 99.2633517495396,
+   "loss_rate": 0.736648250460405,
+   "delay_ms": 14.847813192565942,
+   "delay_p95_ms": 28.64067988581171,
+   "throughput_mbps": 16.168034010054814,
+   "recovery_time_ms": 3.682561680302792,
+   "incident_loss_rate": 0.42735042735042733,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 234,
+   "hops": 2.9703153988868274,
+   "n_packets": 543,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 4
+   }
+  },
+  {
+   "pdr": 99.49066213921901,
+   "loss_rate": 0.5093378607809882,
+   "delay_ms": 14.853508950102626,
+   "delay_p95_ms": 28.346200608209646,
+   "throughput_mbps": 17.39413507167674,
+   "recovery_time_ms": 6.855126674891267,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 111,
+   "hops": 2.95221843003413,
+   "n_packets": 589,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 3
+   }
+  },
+  {
+   "pdr": 99.83193277310924,
+   "loss_rate": 0.1680672268907557,
+   "delay_ms": 14.512442500247532,
+   "delay_p95_ms": 26.904826207714105,
+   "throughput_mbps": 17.806574591364257,
+   "recovery_time_ms": 6.48220069324492,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 94,
+   "hops": 2.877104377104377,
+   "n_packets": 595,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 1
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.559599634528345,
+   "delay_p95_ms": 26.759495828349827,
+   "throughput_mbps": 16.414979030861122,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 81,
+   "hops": 2.91025641025641,
+   "n_packets": 546,
+   "n_failures": 0,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 98.9051094890511,
+   "loss_rate": 1.0948905109489004,
+   "delay_ms": 14.65718426404313,
+   "delay_p95_ms": 27.596681653162058,
+   "throughput_mbps": 16.133839363840444,
+   "recovery_time_ms": 3.7011669043938014,
+   "incident_loss_rate": 2.4691358024691357,
+   "incident_lost_packets": 6,
+   "n_incident_packets": 243,
+   "hops": 2.9022140221402215,
+   "n_packets": 548,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_down": 2,
+    "node_overflow": 4
+   }
+  },
+  {
+   "pdr": 96.91470054446461,
+   "loss_rate": 3.0852994555353916,
+   "delay_ms": 14.200110484059616,
+   "delay_p95_ms": 26.347103639684335,
+   "throughput_mbps": 16.05139683042467,
+   "recovery_time_ms": 3.4637833450699005,
+   "incident_loss_rate": 5.535055350553505,
+   "incident_lost_packets": 15,
+   "n_incident_packets": 271,
+   "hops": 2.803370786516854,
+   "n_packets": 551,
+   "n_failures": 5,
+   "loss_causes": {
+    "node_down": 12,
+    "node_overflow": 5
+   }
+  },
+  {
+   "pdr": 98.84488448844884,
+   "loss_rate": 1.155115511551159,
+   "delay_ms": 14.111727168400805,
+   "delay_p95_ms": 26.649839774730214,
+   "throughput_mbps": 17.831439515733273,
+   "recovery_time_ms": 6.8528944674445995,
+   "incident_loss_rate": 1.2738853503184713,
+   "incident_lost_packets": 4,
+   "n_incident_packets": 314,
+   "hops": 2.7829716193656093,
+   "n_packets": 606,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_down": 4,
+    "node_overflow": 3
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 13.799252909710184,
+   "delay_p95_ms": 25.922351401440476,
+   "throughput_mbps": 16.6782507212555,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": NaN,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 0,
+   "hops": 2.847246891651865,
+   "n_packets": 563,
+   "n_failures": 0,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 98.97084048027445,
+   "loss_rate": 1.0291595197255532,
+   "delay_ms": 14.384432654690327,
+   "delay_p95_ms": 26.2815379069054,
+   "throughput_mbps": 17.4417351287123,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 2.1390374331550803,
+   "incident_lost_packets": 4,
+   "n_incident_packets": 187,
+   "hops": 2.82842287694974,
+   "n_packets": 583,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 6
+   }
+  },
+  {
+   "pdr": 94.94584837545126,
+   "loss_rate": 5.054151624548737,
+   "delay_ms": 14.420875466863608,
+   "delay_p95_ms": 29.51892412781652,
+   "throughput_mbps": 15.791960480875138,
+   "recovery_time_ms": 6.204588717311817,
+   "incident_loss_rate": 9.25925925925926,
+   "incident_lost_packets": 25,
+   "n_incident_packets": 270,
+   "hops": 2.752851711026616,
+   "n_packets": 554,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 8,
+    "node_overflow": 20
+   }
+  },
+  {
+   "pdr": 98.59594383775351,
+   "loss_rate": 1.4040561622464907,
+   "delay_ms": 14.757034624851746,
+   "delay_p95_ms": 27.69256002087525,
+   "throughput_mbps": 19.177851453241942,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 11.594202898550725,
+   "incident_lost_packets": 8,
+   "n_incident_packets": 69,
+   "hops": 2.884493670886076,
+   "n_packets": 641,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 9
+   }
+  }
+ ],
+ "uniform": [
+  {
+   "pdr": 99.51060358890702,
+   "loss_rate": 0.48939641109298293,
+   "delay_ms": 14.373040901047895,
+   "delay_p95_ms": 27.184709000724784,
+   "throughput_mbps": 18.087481668943113,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 193,
+   "hops": 2.8836065573770493,
+   "n_packets": 613,
+   "n_failures": 1,
+   "loss_causes": {
+    "ttl": 3
+   }
+  },
+  {
+   "pdr": 98.96907216494846,
+   "loss_rate": 1.0309278350515427,
+   "delay_ms": 14.747335919515699,
+   "delay_p95_ms": 27.64398049603949,
+   "throughput_mbps": 17.502513997830462,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 1.5831134564643798,
+   "incident_lost_packets": 6,
+   "n_incident_packets": 379,
+   "hops": 2.8993055555555554,
+   "n_packets": 582,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_overflow": 6
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.24133042756703,
+   "delay_p95_ms": 26.562385102417135,
+   "throughput_mbps": 17.597234337867487,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 86,
+   "hops": 2.8613013698630136,
+   "n_packets": 584,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 98.2394366197183,
+   "loss_rate": 1.7605633802816953,
+   "delay_ms": 15.172530700824067,
+   "delay_p95_ms": 27.772721845367087,
+   "throughput_mbps": 16.93508687042087,
+   "recovery_time_ms": 4.092417765171888,
+   "incident_loss_rate": 2.7522935779816513,
+   "incident_lost_packets": 9,
+   "n_incident_packets": 327,
+   "hops": 2.9731182795698925,
+   "n_packets": 568,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 6,
+    "node_overflow": 2,
+    "ttl": 2
+   }
+  },
+  {
+   "pdr": 99.65095986038395,
+   "loss_rate": 0.34904013961605074,
+   "delay_ms": 14.558659183175,
+   "delay_p95_ms": 27.492119903540328,
+   "throughput_mbps": 17.192636247747142,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 1.1695906432748537,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 171,
+   "hops": 2.882661996497373,
+   "n_packets": 573,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 15.204255089667932,
+   "delay_p95_ms": 27.080990658401195,
+   "throughput_mbps": 17.381771009250897,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 114,
+   "hops": 3.0224137931034485,
+   "n_packets": 580,
+   "n_failures": 2,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 98.44660194174757,
+   "loss_rate": 1.5533980582524265,
+   "delay_ms": 15.27660390055722,
+   "delay_p95_ms": 29.892052315965355,
+   "throughput_mbps": 15.13114408235061,
+   "recovery_time_ms": 3.824284705638348,
+   "incident_loss_rate": 1.5345268542199488,
+   "incident_lost_packets": 6,
+   "n_incident_packets": 391,
+   "hops": 2.9270216962524653,
+   "n_packets": 515,
+   "n_failures": 4,
+   "loss_causes": {
+    "node_down": 5,
+    "ttl": 2,
+    "node_overflow": 1
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.516920754342124,
+   "delay_p95_ms": 26.34917785601943,
+   "throughput_mbps": 17.532166065670392,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 116,
+   "hops": 2.9121621621621623,
+   "n_packets": 592,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.49152542372882,
+   "loss_rate": 0.5084745762711833,
+   "delay_ms": 14.438178836421324,
+   "delay_p95_ms": 26.303538871917606,
+   "throughput_mbps": 17.480479583516463,
+   "recovery_time_ms": 2.3959434177341734,
+   "incident_loss_rate": 1.4705882352941178,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 136,
+   "hops": 2.86541737649063,
+   "n_packets": 590,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 1,
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 99.6316758747698,
+   "loss_rate": 0.3683241252302025,
+   "delay_ms": 15.040754214301707,
+   "delay_p95_ms": 28.566605171760386,
+   "throughput_mbps": 16.228664449385324,
+   "recovery_time_ms": 0.8258480987708813,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 234,
+   "hops": 3.0295748613678373,
+   "n_packets": 543,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 2
+   }
+  },
+  {
+   "pdr": 99.66044142614601,
+   "loss_rate": 0.33955857385399213,
+   "delay_ms": 14.671825295489302,
+   "delay_p95_ms": 27.173735369086504,
+   "throughput_mbps": 17.419581164577174,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.9009009009009009,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 111,
+   "hops": 2.9284497444633732,
+   "n_packets": 589,
+   "n_failures": 1,
+   "loss_causes": {
+    "ttl": 2
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.420629433332532,
+   "delay_p95_ms": 25.88835757665895,
+   "throughput_mbps": 17.836806150014805,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 94,
+   "hops": 2.8756302521008403,
+   "n_packets": 595,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.63369963369964,
+   "loss_rate": 0.366300366300365,
+   "delay_ms": 14.416240028977866,
+   "delay_p95_ms": 26.4950466053125,
+   "throughput_mbps": 16.371074853838394,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 2.4691358024691357,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 81,
+   "hops": 2.8676470588235294,
+   "n_packets": 546,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 98.72262773722628,
+   "loss_rate": 1.2773722627737243,
+   "delay_ms": 14.72723053225553,
+   "delay_p95_ms": 27.78147310485639,
+   "throughput_mbps": 16.101446431714397,
+   "recovery_time_ms": 2.328254206551378,
+   "incident_loss_rate": 2.880658436213992,
+   "incident_lost_packets": 7,
+   "n_incident_packets": 243,
+   "hops": 2.8872458410351203,
+   "n_packets": 548,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_down": 1,
+    "node_overflow": 6
+   }
+  },
+  {
+   "pdr": 98.91107078039927,
+   "loss_rate": 1.088929219600729,
+   "delay_ms": 14.251766056211519,
+   "delay_p95_ms": 25.595560512103972,
+   "throughput_mbps": 16.394504819379424,
+   "recovery_time_ms": 1.420167959615739,
+   "incident_loss_rate": 1.4760147601476015,
+   "incident_lost_packets": 4,
+   "n_incident_packets": 271,
+   "hops": 2.8256880733944953,
+   "n_packets": 551,
+   "n_failures": 5,
+   "loss_causes": {
+    "node_down": 5,
+    "node_overflow": 1
+   }
+  },
+  {
+   "pdr": 99.66996699669967,
+   "loss_rate": 0.33003300330032914,
+   "delay_ms": 14.419130680638132,
+   "delay_p95_ms": 27.231296053163316,
+   "throughput_mbps": 17.987623897394496,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.6369426751592356,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 314,
+   "hops": 2.8427152317880795,
+   "n_packets": 606,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 13.603232138697628,
+   "delay_p95_ms": 25.467931320130166,
+   "throughput_mbps": 16.6782507212555,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": NaN,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 0,
+   "hops": 2.7815275310834813,
+   "n_packets": 563,
+   "n_failures": 0,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.65694682675814,
+   "loss_rate": 0.3430531732418558,
+   "delay_ms": 14.148508457500187,
+   "delay_p95_ms": 25.79529091558647,
+   "throughput_mbps": 17.56703898459758,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 0.5347593582887701,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 187,
+   "hops": 2.820998278829604,
+   "n_packets": 583,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 98.37545126353791,
+   "loss_rate": 1.6245487364620885,
+   "delay_ms": 15.230415339562093,
+   "delay_p95_ms": 30.33404829435152,
+   "throughput_mbps": 16.32788180454389,
+   "recovery_time_ms": 21.794287135275358,
+   "incident_loss_rate": 3.3333333333333335,
+   "incident_lost_packets": 9,
+   "n_incident_packets": 270,
+   "hops": 2.924770642201835,
+   "n_packets": 554,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 1,
+    "node_overflow": 7,
+    "ttl": 1
+   }
+  },
+  {
+   "pdr": 98.90795631825273,
+   "loss_rate": 1.0920436817472705,
+   "delay_ms": 14.48176823077737,
+   "delay_p95_ms": 26.991877126141247,
+   "throughput_mbps": 19.233296069077863,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 10.144927536231885,
+   "incident_lost_packets": 7,
+   "n_incident_packets": 69,
+   "hops": 2.8375394321766563,
+   "n_packets": 641,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 7
+   }
+  }
+ ],
+ "per": [
+  {
+   "pdr": 99.67373572593802,
+   "loss_rate": 0.3262642740619839,
+   "delay_ms": 14.71189857838913,
+   "delay_p95_ms": 27.090300136728782,
+   "throughput_mbps": 18.127320475908252,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 193,
+   "hops": 2.950900163666121,
+   "n_packets": 613,
+   "n_failures": 1,
+   "loss_causes": {
+    "ttl": 2
+   }
+  },
+  {
+   "pdr": 98.62542955326461,
+   "loss_rate": 1.3745704467353903,
+   "delay_ms": 14.535936808742138,
+   "delay_p95_ms": 26.394696265619736,
+   "throughput_mbps": 17.416027667825112,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 1.8469656992084433,
+   "incident_lost_packets": 7,
+   "n_incident_packets": 379,
+   "hops": 2.8728222996515678,
+   "n_packets": 582,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_overflow": 8
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.216364826866757,
+   "delay_p95_ms": 26.065023528458994,
+   "throughput_mbps": 17.597234337867487,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 86,
+   "hops": 2.8698630136986303,
+   "n_packets": 584,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.11971830985915,
+   "loss_rate": 0.8802816901408477,
+   "delay_ms": 15.179030268283194,
+   "delay_p95_ms": 28.76215193696536,
+   "throughput_mbps": 17.086982491215927,
+   "recovery_time_ms": 3.7829589682813016,
+   "incident_loss_rate": 1.2232415902140672,
+   "incident_lost_packets": 4,
+   "n_incident_packets": 327,
+   "hops": 2.980461811722913,
+   "n_packets": 568,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 3,
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 99.65095986038395,
+   "loss_rate": 0.34904013961605074,
+   "delay_ms": 14.697138595628168,
+   "delay_p95_ms": 27.721365601787774,
+   "throughput_mbps": 17.192636247747142,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 1.1695906432748537,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 171,
+   "hops": 2.9299474605954465,
+   "n_packets": 573,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 99.82758620689656,
+   "loss_rate": 0.17241379310344485,
+   "delay_ms": 15.112248273062496,
+   "delay_p95_ms": 27.06889335628311,
+   "throughput_mbps": 17.35589623852382,
+   "recovery_time_ms": 35.959543279280666,
+   "incident_loss_rate": 0.8771929824561403,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 114,
+   "hops": 3.0138169257340244,
+   "n_packets": 580,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_down": 1
+   }
+  },
+  {
+   "pdr": 98.25242718446601,
+   "loss_rate": 1.7475728155339851,
+   "delay_ms": 15.577662331197308,
+   "delay_p95_ms": 29.93185544100605,
+   "throughput_mbps": 15.10789588246261,
+   "recovery_time_ms": 21.553137288509426,
+   "incident_loss_rate": 1.5345268542199488,
+   "incident_lost_packets": 6,
+   "n_incident_packets": 391,
+   "hops": 3.0217391304347827,
+   "n_packets": 515,
+   "n_failures": 4,
+   "loss_causes": {
+    "node_down": 7,
+    "node_overflow": 1,
+    "ttl": 1
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.522536455552215,
+   "delay_p95_ms": 26.32441240953036,
+   "throughput_mbps": 17.532166065670392,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 116,
+   "hops": 2.927364864864865,
+   "n_packets": 592,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.49152542372882,
+   "loss_rate": 0.5084745762711833,
+   "delay_ms": 14.388287276352438,
+   "delay_p95_ms": 26.618470832880224,
+   "throughput_mbps": 17.47692805304623,
+   "recovery_time_ms": 4.7882985839920025,
+   "incident_loss_rate": 0.7352941176470589,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 136,
+   "hops": 2.8620102214650767,
+   "n_packets": 590,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 2,
+    "node_overflow": 1
+   }
+  },
+  {
+   "pdr": 99.0791896869245,
+   "loss_rate": 0.9208103130755063,
+   "delay_ms": 15.267488448274182,
+   "delay_p95_ms": 29.033525209554245,
+   "throughput_mbps": 16.132665008204466,
+   "recovery_time_ms": 1.541504584522438,
+   "incident_loss_rate": 0.8547008547008547,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 234,
+   "hops": 3.079925650557621,
+   "n_packets": 543,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 4,
+    "ttl": 1
+   }
+  },
+  {
+   "pdr": 99.66044142614601,
+   "loss_rate": 0.33955857385399213,
+   "delay_ms": 14.934305484827448,
+   "delay_p95_ms": 27.222905245286807,
+   "throughput_mbps": 17.432971843898436,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 111,
+   "hops": 3.0102214650766608,
+   "n_packets": 589,
+   "n_failures": 1,
+   "loss_causes": {
+    "ttl": 2
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.358818762587504,
+   "delay_p95_ms": 25.409937388220715,
+   "throughput_mbps": 17.836806150014805,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 94,
+   "hops": 2.8857142857142857,
+   "n_packets": 595,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.63369963369964,
+   "loss_rate": 0.366300366300365,
+   "delay_ms": 14.39360302682419,
+   "delay_p95_ms": 25.81301213412552,
+   "throughput_mbps": 16.371074853838394,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 2.4691358024691357,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 81,
+   "hops": 2.875,
+   "n_packets": 546,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 98.54014598540147,
+   "loss_rate": 1.459854014598534,
+   "delay_ms": 14.777009640535702,
+   "delay_p95_ms": 27.40806685398153,
+   "throughput_mbps": 16.088268439819707,
+   "recovery_time_ms": 2.328254206551378,
+   "incident_loss_rate": 3.292181069958848,
+   "incident_lost_packets": 8,
+   "n_incident_packets": 243,
+   "hops": 2.912962962962963,
+   "n_packets": 548,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_down": 1,
+    "node_overflow": 7
+   }
+  },
+  {
+   "pdr": 98.5480943738657,
+   "loss_rate": 1.4519056261343053,
+   "delay_ms": 14.247888192351425,
+   "delay_p95_ms": 25.363422332460548,
+   "throughput_mbps": 16.33705077865659,
+   "recovery_time_ms": 10.478997835148002,
+   "incident_loss_rate": 2.2140221402214024,
+   "incident_lost_packets": 6,
+   "n_incident_packets": 271,
+   "hops": 2.81767955801105,
+   "n_packets": 551,
+   "n_failures": 5,
+   "loss_causes": {
+    "node_down": 7,
+    "node_overflow": 1
+   }
+  },
+  {
+   "pdr": 99.17491749174917,
+   "loss_rate": 0.82508250825083,
+   "delay_ms": 14.115302788222976,
+   "delay_p95_ms": 26.6160790252859,
+   "throughput_mbps": 17.89439103543481,
+   "recovery_time_ms": 36.865871324512796,
+   "incident_loss_rate": 0.6369426751592356,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 314,
+   "hops": 2.7787021630615643,
+   "n_packets": 606,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_down": 3,
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 13.568252177955637,
+   "delay_p95_ms": 25.154614462364755,
+   "throughput_mbps": 16.6782507212555,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": NaN,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 0,
+   "hops": 2.7992895204262878,
+   "n_packets": 563,
+   "n_failures": 0,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.65694682675814,
+   "loss_rate": 0.3430531732418558,
+   "delay_ms": 14.167510448706844,
+   "delay_p95_ms": 25.497485098940274,
+   "throughput_mbps": 17.579238054532954,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 1.0695187165775402,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 187,
+   "hops": 2.819277108433735,
+   "n_packets": 583,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 98.73646209386281,
+   "loss_rate": 1.2635379061371879,
+   "delay_ms": 15.437540052016695,
+   "delay_p95_ms": 29.7563304995426,
+   "throughput_mbps": 16.401360784622167,
+   "recovery_time_ms": 23.640555832773867,
+   "incident_loss_rate": 2.5925925925925926,
+   "incident_lost_packets": 7,
+   "n_incident_packets": 270,
+   "hops": 2.9360146252285193,
+   "n_packets": 554,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 2,
+    "node_overflow": 5
+   }
+  },
+  {
+   "pdr": 98.75195007800312,
+   "loss_rate": 1.2480499219968806,
+   "delay_ms": 14.41046839025355,
+   "delay_p95_ms": 26.087239899392426,
+   "throughput_mbps": 19.20062094474657,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 10.144927536231885,
+   "incident_lost_packets": 7,
+   "n_incident_packets": 69,
+   "hops": 2.8420221169036335,
+   "n_packets": 641,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 8
+   }
+  }
+ ],
+ "incident": [
+  {
+   "pdr": 99.67373572593802,
+   "loss_rate": 0.3262642740619839,
+   "delay_ms": 14.590919682932798,
+   "delay_p95_ms": 27.100477854772578,
+   "throughput_mbps": 18.130951909108877,
+   "recovery_time_ms": 75.54937548092767,
+   "incident_loss_rate": 0.5181347150259067,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 193,
+   "hops": 2.9247135842880523,
+   "n_packets": 613,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 1,
+    "ttl": 1
+   }
+  },
+  {
+   "pdr": 99.65635738831615,
+   "loss_rate": 0.3436426116838476,
+   "delay_ms": 15.017978989436957,
+   "delay_p95_ms": 27.240296965162603,
+   "throughput_mbps": 17.60401676499645,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.5277044854881267,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 379,
+   "hops": 2.996551724137931,
+   "n_packets": 582,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.196656861859662,
+   "delay_p95_ms": 25.788399278300446,
+   "throughput_mbps": 17.597234337867487,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 86,
+   "hops": 2.863013698630137,
+   "n_packets": 584,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 98.59154929577464,
+   "loss_rate": 1.4084507042253591,
+   "delay_ms": 15.295253640576412,
+   "delay_p95_ms": 28.54862738106008,
+   "throughput_mbps": 17.00264932582186,
+   "recovery_time_ms": 1.7078031082848877,
+   "incident_loss_rate": 2.4464831804281344,
+   "incident_lost_packets": 8,
+   "n_incident_packets": 327,
+   "hops": 3.0142857142857142,
+   "n_packets": 568,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 3,
+    "node_overflow": 3,
+    "ttl": 2
+   }
+  },
+  {
+   "pdr": 99.30191972076788,
+   "loss_rate": 0.6980802792321157,
+   "delay_ms": 14.452404888581361,
+   "delay_p95_ms": 27.23660495525437,
+   "throughput_mbps": 17.12872016973608,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 2.3391812865497075,
+   "incident_lost_packets": 4,
+   "n_incident_packets": 171,
+   "hops": 2.8629173989455183,
+   "n_packets": 573,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_overflow": 2,
+    "ttl": 2
+   }
+  },
+  {
+   "pdr": 99.82758620689656,
+   "loss_rate": 0.17241379310344485,
+   "delay_ms": 15.25718821882537,
+   "delay_p95_ms": 28.61922402534744,
+   "throughput_mbps": 17.34751730768315,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.8771929824561403,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 114,
+   "hops": 3.0362694300518136,
+   "n_packets": 580,
+   "n_failures": 2,
+   "loss_causes": {
+    "ttl": 1
+   }
+  },
+  {
+   "pdr": 98.25242718446601,
+   "loss_rate": 1.7475728155339851,
+   "delay_ms": 15.426859701883796,
+   "delay_p95_ms": 29.61512713091951,
+   "throughput_mbps": 15.11477207430945,
+   "recovery_time_ms": 3.685926672846932,
+   "incident_loss_rate": 1.7902813299232736,
+   "incident_lost_packets": 7,
+   "n_incident_packets": 391,
+   "hops": 2.950592885375494,
+   "n_packets": 515,
+   "n_failures": 4,
+   "loss_causes": {
+    "node_down": 5,
+    "ttl": 3,
+    "node_overflow": 1
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.54568620510637,
+   "delay_p95_ms": 26.488205333470958,
+   "throughput_mbps": 17.532166065670392,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 116,
+   "hops": 2.929054054054054,
+   "n_packets": 592,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.66101694915254,
+   "loss_rate": 0.3389830508474603,
+   "delay_ms": 14.466033061264817,
+   "delay_p95_ms": 26.73208048771944,
+   "throughput_mbps": 17.508503926756674,
+   "recovery_time_ms": 2.3959434177341734,
+   "incident_loss_rate": 0.7352941176470589,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 136,
+   "hops": 2.8860544217687076,
+   "n_packets": 590,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 1,
+    "node_overflow": 1
+   }
+  },
+  {
+   "pdr": 98.89502762430939,
+   "loss_rate": 1.1049723756906076,
+   "delay_ms": 14.927352481990958,
+   "delay_p95_ms": 27.402065183110874,
+   "throughput_mbps": 16.099211714514208,
+   "recovery_time_ms": 1.541504584522438,
+   "incident_loss_rate": 1.2820512820512822,
+   "incident_lost_packets": 3,
+   "n_incident_packets": 234,
+   "hops": 3.003724394785847,
+   "n_packets": 543,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_down": 4,
+    "ttl": 2
+   }
+  },
+  {
+   "pdr": 99.66044142614601,
+   "loss_rate": 0.33955857385399213,
+   "delay_ms": 14.796160861853306,
+   "delay_p95_ms": 27.20799444637633,
+   "throughput_mbps": 17.424933781576296,
+   "recovery_time_ms": 1.6883898985582277,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 111,
+   "hops": 2.959114139693356,
+   "n_packets": 589,
+   "n_failures": 1,
+   "loss_causes": {
+    "node_down": 1,
+    "ttl": 1
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 14.35899285711082,
+   "delay_p95_ms": 25.504978284318618,
+   "throughput_mbps": 17.836806150014805,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 94,
+   "hops": 2.8941176470588235,
+   "n_packets": 595,
+   "n_failures": 1,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.81684981684981,
+   "loss_rate": 0.1831501831501896,
+   "delay_ms": 14.430193210197418,
+   "delay_p95_ms": 25.89559382657047,
+   "throughput_mbps": 16.391820113529555,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 1.2345679012345678,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 81,
+   "hops": 2.9027522935779815,
+   "n_packets": 546,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 1
+   }
+  },
+  {
+   "pdr": 99.27007299270073,
+   "loss_rate": 0.729927007299267,
+   "delay_ms": 14.742421756022694,
+   "delay_p95_ms": 27.80421434082723,
+   "throughput_mbps": 16.204894230578294,
+   "recovery_time_ms": 2.328254206551378,
+   "incident_loss_rate": 1.646090534979424,
+   "incident_lost_packets": 4,
+   "n_incident_packets": 243,
+   "hops": 2.926470588235294,
+   "n_packets": 548,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_down": 1,
+    "node_overflow": 3
+   }
+  },
+  {
+   "pdr": 98.36660617059891,
+   "loss_rate": 1.6333938294010864,
+   "delay_ms": 14.515365675153445,
+   "delay_p95_ms": 26.588274571277754,
+   "throughput_mbps": 16.29942697364862,
+   "recovery_time_ms": 9.11692762584158,
+   "incident_loss_rate": 2.5830258302583027,
+   "incident_lost_packets": 7,
+   "n_incident_packets": 271,
+   "hops": 2.8800738007380073,
+   "n_packets": 551,
+   "n_failures": 5,
+   "loss_causes": {
+    "node_down": 7,
+    "node_overflow": 2
+   }
+  },
+  {
+   "pdr": 99.5049504950495,
+   "loss_rate": 0.4950495049505008,
+   "delay_ms": 14.416212602628821,
+   "delay_p95_ms": 26.970071186550204,
+   "throughput_mbps": 17.967110594918648,
+   "recovery_time_ms": 0.0,
+   "incident_loss_rate": 0.6369426751592356,
+   "incident_lost_packets": 2,
+   "n_incident_packets": 314,
+   "hops": 2.84742951907131,
+   "n_packets": 606,
+   "n_failures": 2,
+   "loss_causes": {
+    "node_overflow": 2,
+    "ttl": 1
+   }
+  },
+  {
+   "pdr": 100.0,
+   "loss_rate": 0.0,
+   "delay_ms": 13.606651660890867,
+   "delay_p95_ms": 24.88686581505127,
+   "throughput_mbps": 16.6782507212555,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": NaN,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 0,
+   "hops": 2.7992895204262878,
+   "n_packets": 563,
+   "n_failures": 0,
+   "loss_causes": {}
+  },
+  {
+   "pdr": 99.82847341337907,
+   "loss_rate": 0.1715265866209279,
+   "delay_ms": 14.124070791390146,
+   "delay_p95_ms": 25.84889164549454,
+   "throughput_mbps": 17.59765622374912,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 0.0,
+   "incident_lost_packets": 0,
+   "n_incident_packets": 187,
+   "hops": 2.8350515463917527,
+   "n_packets": 583,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 1
+   }
+  },
+  {
+   "pdr": 98.19494584837545,
+   "loss_rate": 1.805054151624546,
+   "delay_ms": 15.400155274186906,
+   "delay_p95_ms": 32.07303188974027,
+   "throughput_mbps": 16.29380923927219,
+   "recovery_time_ms": 22.27857322554694,
+   "incident_loss_rate": 2.962962962962963,
+   "incident_lost_packets": 8,
+   "n_incident_packets": 270,
+   "hops": 2.9246323529411766,
+   "n_packets": 554,
+   "n_failures": 3,
+   "loss_causes": {
+    "node_overflow": 8,
+    "node_down": 1,
+    "ttl": 1
+   }
+  },
+  {
+   "pdr": 99.68798751950078,
+   "loss_rate": 0.31201248049922015,
+   "delay_ms": 14.850620549915481,
+   "delay_p95_ms": 27.806134407941094,
+   "throughput_mbps": 19.373082132616286,
+   "recovery_time_ms": NaN,
+   "incident_loss_rate": 1.4492753623188406,
+   "incident_lost_packets": 1,
+   "n_incident_packets": 69,
+   "hops": 2.9499217527386543,
+   "n_packets": 641,
+   "n_failures": 0,
+   "loss_causes": {
+    "node_overflow": 2
+   }
+  }
+ ]
+}
