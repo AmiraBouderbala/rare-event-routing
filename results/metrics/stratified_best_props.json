@@ -1,0 +1,7 @@
+{
+ "normal": 0.048,
+ "peak": 0.238,
+ "link_fail": 0.238,
+ "node_fail": 0.238,
+ "overload": 0.238
+}

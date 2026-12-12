@@ -25,13 +25,13 @@ from experiments import (combined_incidents, link_failures, node_failures, norma
 
 EXPERIMENTS = {m.NAME: m for m in (normal_traffic, traffic_peaks, link_failures, node_failures,
                                    combined_incidents, unseen_failures)}
-AGENT_ORDER = ["shortest_path", "uniform", "per", "incident"]
+AGENT_ORDER = ["shortest_path", "uniform", "stratified", "per", "incident"]
 
 
 def load_policies(topo, only=None):
     pols = {"shortest_path": ShortestPathPolicy(CFG, topo)}
     from agents.dqn import DQNAgent, DQNPolicy                       # import tardif (torch)
-    for kind in ("uniform", "per", "incident"):
+    for kind in ("uniform", "stratified", "per", "incident"):
         path = MODELS_DIR / f"{kind}.pt"
         if path.exists() and (only is None or kind in only):
             pols[kind] = DQNPolicy(DQNAgent.load(path, CFG), kind)
@@ -42,7 +42,9 @@ def load_policies(topo, only=None):
 
 def hypothesis_table(res_by_exp):
     """Test de l'hypothèse : différences appariées (par graine) avec IC95 % par bootstrap."""
-    pairs = [("incident", "uniform"), ("per", "uniform"), ("incident", "shortest_path"), ("uniform", "shortest_path")]
+    pairs = [("stratified", "uniform"), ("per", "uniform"), ("incident", "uniform"),
+             ("incident", "stratified"), ("incident", "per"),
+             ("incident", "shortest_path"), ("uniform", "shortest_path")]
     keys = ["pdr", "incident_loss_rate", "delay_ms", "recovery_time_ms"]
     out = {}
     for exp, res in res_by_exp.items():
@@ -59,7 +61,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--episodes", type=int, default=CFG.eval_episodes)
     ap.add_argument("--experiments", nargs="*", default=list(EXPERIMENTS), choices=list(EXPERIMENTS))
-    ap.add_argument("--agents", nargs="*", default=None, choices=["uniform", "per", "incident"])
+    ap.add_argument("--agents", nargs="*", default=None, choices=["uniform", "stratified", "per", "incident"])
     ap.add_argument("--animate", default=None, choices=list(EXPERIMENTS), help="enregistre un GIF d'un épisode")
     ap.add_argument("--animate-agent", default="incident")
     ap.add_argument("--live", action="store_true", help="avec --animate : affichage interactif au lieu du GIF")
@@ -95,11 +97,14 @@ def main():
     hyp = hypothesis_table(res_by_exp)
     with open(METRICS_DIR / "hypothesis.json", "w") as f:
         json.dump(hyp, f, indent=1)
-    if "incident - uniform" in next(iter(hyp.values()), {}):
-        print("\n== Hypothèse : DQN incident-aware - DQN uniforme (différence appariée, IC95 %) ==")
+    for pair in ("stratified - uniform", "per - uniform", "incident - uniform",
+                 "incident - stratified", "incident - per"):
+        print(f"\n== {pair} (différence appariée, IC95 %) ==")
         for exp, d in hyp.items():
-            r = d["incident - uniform"]
-            print(f"{exp:<20} " + " | ".join(f"{k}: {v['mean']:+.2f} [{v['lo']:+.2f}, {v['hi']:+.2f}]" for k, v in r.items()))
+            if pair in d:
+                r = d[pair]
+                print(f"{exp:<20} " + " | ".join(
+                    f"{k}: {v['mean']:+.2f} [{v['lo']:+.2f}, {v['hi']:+.2f}]" for k, v in r.items()))
 
     # ---- graphiques
     exps = list(summary)
@@ -108,7 +113,7 @@ def main():
         plots.plot_metric(summary, exps, agents, key, label, unit, FIGURES_DIR / f"metrique_{key}.png")
     plots.plot_seen_vs_unseen(summary, agents, FIGURES_DIR / "generalisation_vus_vs_non_vus.png")
     logs = {}
-    for ag in ("uniform", "per", "incident"):
+    for ag in ("uniform", "stratified", "per", "incident"):
         p = LOGS_DIR / f"{ag}_train.csv"
         if p.exists():
             with open(p) as f:

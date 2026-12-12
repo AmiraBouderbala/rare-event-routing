@@ -81,6 +81,9 @@ class Config:
         "normal": 0.30, "peak": 0.15, "link_fail": 0.20, "node_fail": 0.20, "overload": 0.15})
 
     # ------------------------------------------------------------------ Entraînement / évaluation
+        # Replay découpé par catégorie (sans priorités) : part de chaque catégorie dans un mini-lot (normalisée automatiquement)
+    stratified_proportions: dict = field(default_factory=lambda: {
+        "normal": 0.30, "peak": 0.15, "link_fail": 0.20, "node_fail": 0.20, "overload": 0.15})
     train_episodes: int = 150
     eval_episodes: int = 20
     train_seed: int = 0
@@ -109,6 +112,7 @@ AGENT_LABELS = {
     "uniform": "DQN (replay uniforme)",
     "per": "DQN + PER",
     "incident": "DQN incident-aware",
+    "stratified": "Category-based DQN replay (pure)",
 }
 EXP_LABELS = {
     "normal_traffic": "Trafic normal",

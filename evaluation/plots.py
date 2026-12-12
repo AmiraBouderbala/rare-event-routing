@@ -9,7 +9,8 @@ import numpy as np
 from config import AGENT_LABELS, EXP_LABELS
 from evaluation.metrics import METRICS
 
-COLORS = {"shortest_path": "#7f7f7f", "uniform": "#1f77b4", "per": "#2ca02c", "incident": "#d62728"}
+COLORS = {"shortest_path": "#7f7f7f", "uniform": "#1f77b4", "per": "#2ca02c", "incident": "#d62728",
+          "stratified": "#ff7f0e"}
 
 
 def _bars(ax, summary, experiments, agents, key, unit):

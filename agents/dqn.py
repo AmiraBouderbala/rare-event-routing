@@ -14,9 +14,10 @@ import torch.nn.functional as F
 from agents.model import QNetwork
 from agents.prioritized_buffer import IncidentAwareReplayBuffer, PrioritizedReplayBuffer
 from agents.replay_buffer import ReplayBuffer
+from agents.stratified_buffer import StratifiedReplayBuffer
 from config import Config, CFG
 
-KINDS = ("uniform", "per", "incident")
+KINDS = ("uniform", "per", "incident", "stratified")
 
 
 def make_buffer(kind, obs_dim, n_actions, cfg: Config, rng):
@@ -27,6 +28,9 @@ def make_buffer(kind, obs_dim, n_actions, cfg: Config, rng):
                                        cfg.per_alpha, cfg.per_beta0, cfg.per_eps)
     if kind == "incident":
         return IncidentAwareReplayBuffer(cfg.buffer_capacity, obs_dim, n_actions, rng, cfg)
+    
+    if kind == "stratified":
+        return StratifiedReplayBuffer(cfg.buffer_capacity, obs_dim, n_actions, rng, cfg.stratified_proportions)
     raise ValueError(f"type de replay inconnu : {kind}")
 
 
