@@ -48,6 +48,7 @@ class Scenario:
     node_failure_rate: float = 0.0     # taux de Poisson des pannes de nœuds (par ms)
     node_failure_pool: str = "none"    # nœuds pouvant tomber : "none" | "train" | "test" | "all"
     overload_rate: float = 0.0         # taux de Poisson des surcharges de nœuds (par ms)
+    failure_target: str = "uniform"    # tirage des liens en panne : "uniform" | "central" (pondéré par la betweenness)
 
 
 class TrafficGenerator:

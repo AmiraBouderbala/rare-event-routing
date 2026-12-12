@@ -16,10 +16,11 @@ CAT_INDEX = {c: i for i, c in enumerate(CATEGORIES)}
 
 
 class LinkFailureGenerator:
-    def __init__(self, graph, pool, rate_per_ms, duration_range, max_simultaneous, keep_connected, rng):
+    def __init__(self, graph, pool, rate_per_ms, duration_range, max_simultaneous, keep_connected, rng, weights=None):
         self.G, self.pool = graph, [tuple(sorted(e)) for e in pool]
         self.rate, self.dur, self.max_sim = rate_per_ms, duration_range, max_simultaneous
         self.keep_connected, self.rng = keep_connected, rng
+        self.weights = weights                 # None = tirage uniforme ; sinon {lien: poids} (injection ciblée)
         self.active = {}                       # lien -> instant de réparation
         self.log = []                          # (t_panne, lien, t_réparation)
 
@@ -42,7 +43,11 @@ class LinkFailureGenerator:
                          and (not self.keep_connected or self._stays_connected(e))]
                 if not cands:
                     continue
-                e = cands[min(int(u * len(cands)), len(cands) - 1)]
+                if self.weights is None:
+                    e = cands[min(int(u * len(cands)), len(cands) - 1)]
+                else:                          # inversion de la CDF pondérée avec le même u -> flux aléatoire inchangé
+                    w = np.array([self.weights[c] for c in cands], dtype=float)
+                    e = cands[min(int(np.searchsorted(np.cumsum(w) / w.sum(), u, side="right")), len(cands) - 1)]
                 self.active[e] = t + d
                 self.log.append((t, e, t + d))
                 new.append(e)
@@ -122,8 +127,14 @@ class IncidentManager:
         r_link, r_node, r_ovl = (np.random.default_rng([seed, k]) for k in (11, 12, 13))
         pool_l = _pool(scenario.failure_pool, topo.all_links, topo.train_links, topo.test_links)
         pool_n = _pool(scenario.node_failure_pool, range(topo.n), topo.train_nodes, topo.test_nodes)
+        weights = None
+        if getattr(scenario, "failure_target", "uniform") == "central" and pool_l:
+            # betweenness (pondérée par le délai, comme le routage) ; poids calculés UNIQUEMENT sur le pool autorisé
+            bc = {tuple(sorted(e)): v for e, v in nx.edge_betweenness_centrality(topo.graph, weight="delay").items()}
+            weights = {tuple(sorted(e)): (bc[tuple(sorted(e))] + 1e-9) ** cfg.target_power for e in pool_l}
         self.link_gen = LinkFailureGenerator(topo.graph, pool_l, scenario.failure_rate if pool_l else 0.0,
-                                             cfg.failure_duration_ms, cfg.max_simultaneous_failures, True, r_link)
+                                             cfg.failure_duration_ms, cfg.max_simultaneous_failures, True, r_link,
+                                             weights)
         self.node_gen = NodeFailureGenerator(topo.graph, pool_n, scenario.node_failure_rate if pool_n else 0.0,
                                              cfg.failure_duration_ms, cfg.max_simultaneous_failures, True, r_node)
         self.ovl_gen = OverloadGenerator(range(topo.n), scenario.overload_rate,
