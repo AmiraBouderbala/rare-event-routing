@@ -1,0 +1,114 @@
+{
+ "0.5,0.125,0.125,0.125,0.125": {
+  "props": [
+   0.5,
+   0.125,
+   0.125,
+   0.125,
+   0.125
+  ],
+  "score": 2.377313256032809,
+  "pdr": 98.3743288761373,
+  "delay_ms": 16.875434483520504,
+  "pdr_normal": 100.0,
+  "model": "D:\\Master\\RDCR\\rare-event-routing\\results\\models\\tuning\\stratified_50_12_12_12_12_s0.pt"
+ },
+ "0.3,0.15,0.2,0.2,0.15": {
+  "props": [
+   0.3,
+   0.15,
+   0.2,
+   0.2,
+   0.15
+  ],
+  "score": 2.426342145580125,
+  "pdr": 98.27821685974862,
+  "delay_ms": 16.89410331115918,
+  "pdr_normal": 100.0,
+  "model": "D:\\Master\\RDCR\\rare-event-routing\\results\\models\\tuning\\stratified_30_15_20_20_15_s0.pt"
+ },
+ "0.1,0.225,0.225,0.225,0.225": {
+  "props": [
+   0.1,
+   0.225,
+   0.225,
+   0.225,
+   0.225
+  ],
+  "score": 2.140143271653951,
+  "pdr": 98.44684880043997,
+  "delay_ms": 16.93757104327554,
+  "pdr_normal": 100.0,
+  "model": "D:\\Master\\RDCR\\rare-event-routing\\results\\models\\tuning\\stratified_10_22_22_22_22_s0.pt"
+ },
+ "0.048,0.238,0.238,0.238,0.238": {
+  "score": 1.7472642773063232,
+  "pdr": 98.74531844890255,
+  "delay_ms": 17.31394777032975,
+  "pdr_normal": 100.0,
+  "props": [
+   0.048,
+   0.238,
+   0.238,
+   0.238,
+   0.238
+  ],
+  "model": "D:\\Master\\RDCR\\rare-event-routing\\results\\models\\tuning\\stratified_adapt_0048_0238_0238_0238_0238_s0.pt"
+ },
+ "0.02,0.245,0.245,0.245,0.245": {
+  "score": 1.9475524859620896,
+  "pdr": 98.58248786860585,
+  "delay_ms": 17.107414668512945,
+  "pdr_normal": 100.0,
+  "props": [
+   0.02,
+   0.245,
+   0.245,
+   0.245,
+   0.245
+  ],
+  "model": "D:\\Master\\RDCR\\rare-event-routing\\results\\models\\tuning\\stratified_adapt_0020_0245_0245_0245_0245_s0.pt"
+ },
+ "0.096,0.226,0.226,0.226,0.226": {
+  "score": 1.8879750052792523,
+  "pdr": 98.6793151189992,
+  "delay_ms": 17.331115687923813,
+  "pdr_normal": 100.0,
+  "props": [
+   0.096,
+   0.226,
+   0.226,
+   0.226,
+   0.226
+  ],
+  "model": "D:\\Master\\RDCR\\rare-event-routing\\results\\models\\tuning\\stratified_adapt_0096_0226_0226_0226_0226_s0.pt"
+ },
+ "0.049,0.288,0.221,0.221,0.221": {
+  "score": 1.852116325992049,
+  "pdr": 98.74859286628383,
+  "delay_ms": 17.292643519709397,
+  "pdr_normal": 100.0,
+  "props": [
+   0.049,
+   0.288,
+   0.221,
+   0.221,
+   0.221
+  ],
+  "model": "D:\\Master\\RDCR\\rare-event-routing\\results\\models\\tuning\\stratified_adapt_0049_0288_0221_0221_0221_s0.pt"
+ },
+ "0.047,0.188,0.255,0.255,0.255": {
+  "score": 1.9154253699104697,
+  "pdr": 98.60101975227036,
+  "delay_ms": 17.089286447157345,
+  "pdr_normal": 100.0,
+  "props": [
+   0.047,
+   0.188,
+   0.255,
+   0.255,
+   0.255
+  ],
+  "model": "D:\\Master\\RDCR\\rare-event-routing\\results\\models\\tuning\\stratified_adapt_0047_0188_0255_0255_0255_s0.pt"
+ }
+}
