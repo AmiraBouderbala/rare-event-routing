@@ -41,7 +41,7 @@ from experiments import (combined_incidents, link_failures, node_failures, norma
 EXPERIMENTS = {m.NAME: m for m in (normal_traffic, traffic_peaks, link_failures, node_failures,
                                    combined_incidents, unseen_failures)}
 CORE = ["shortest_path", "uniform", "stratified", "per", "incident"]
-ORDER = CORE + ["per_final", "incident_final", "incident_multi_final"]     # ordre d'affichage
+ORDER = CORE + ["per_final", "incident_final", "incident_multi_final", "dqnL"]     # ordre d'affichage
 FINAL_LABELS = {"per_final": "DQN + PER (optimisé)", "incident_final": "Incident-aware (optimisé)",
                 "incident_multi_final": "Incident-aware optimisé + multi"}
 COLOR_OF = {"per_final": "per", "incident_final": "incident"}               # mêmes couleurs que les versions de base
@@ -57,7 +57,7 @@ def _nanmean(v):
 
 
 def load_policies(topo, patterns, exclude, only=None):
-    from agents.dqn import DQNAgent, DQNPolicy                       # import tardif (torch)
+    from agents.dqn import DQNAgent, DQNPolicy, LDQNPolicy           # import tardif (torch)                       # import tardif (torch)
     cfg_load = dataclasses.replace(CFG, buffer_capacity=1000)        # petit tampon : inutile à l'évaluation, économise la mémoire
     if only:                                                         # sélection exacte (ex. per_final -> per_final_s0, _s1...)
         names = []
@@ -77,8 +77,10 @@ def load_policies(topo, patterns, exclude, only=None):
                 if stem not in names and stem not in exclude:
                     names.append(stem)
     pols = {"shortest_path": ShortestPathPolicy(CFG, topo)}
+    cfg_L, base_dim = dataclasses.replace(CFG, use_L=True), 10 * CFG.max_topology_nodes + 2
     for n in names:
-        pols[n] = DQNPolicy(DQNAgent.load(MODELS_DIR / f"{n}.pt", cfg_load), n)
+        agent = DQNAgent.load(MODELS_DIR / f"{n}.pt", cfg_load)
+        pols[n] = LDQNPolicy(agent, n, cfg_L) if agent.obs_dim > base_dim else DQNPolicy(agent, n)   # DQN-L détecté à la dimension
     return pols
 
 

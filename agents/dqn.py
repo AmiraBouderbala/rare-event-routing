@@ -16,6 +16,7 @@ from agents.prioritized_buffer import IncidentAwareReplayBuffer, PrioritizedRepl
 from agents.replay_buffer import ReplayBuffer
 from agents.stratified_buffer import StratifiedReplayBuffer
 from config import Config, CFG
+from environment.features import l_block
 
 KINDS = ("uniform", "per", "incident", "stratified")
 
@@ -133,4 +134,18 @@ class DQNPolicy:
         pass
 
     def act(self, env, obs, mask):
+        return self.agent.act(obs, mask, greedy=True)
+    
+class LDQNPolicy(DQNPolicy):
+    """Politique d'un agent DQN-L à l'évaluation : l'environnement d'évaluation fournit l'état de base,
+    on y ajoute le bloc L (même fonction que pendant l'entraînement)."""
+
+    def __init__(self, agent: DQNAgent, name: str, cfg_L: Config):
+        super().__init__(agent, name)
+        self.cfg_L = cfg_L
+
+    def act(self, env, obs, mask):
+        if obs.shape[0] < self.agent.obs_dim:
+            p, t = env.current_packet, env.current_time
+            obs = np.concatenate([obs, l_block(env.sim, p.node, p.dst, t, self.cfg_L)]).astype(np.float32)
         return self.agent.act(obs, mask, greedy=True)

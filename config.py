@@ -72,6 +72,9 @@ class Config:
     eps_start: float = 1.0
     eps_end: float = 0.05
     eps_decay_frac: float = 0.5           # fraction des épisodes pendant laquelle epsilon décroît
+    # DQN-L : bloc de variables L (voisins à 2 sauts) ajouté à l'état (désactivé par défaut)
+    use_L: bool = False
+    l_features: tuple = ("cap", "nbr_q_mean", "nbr_q_max")
     # PER
     per_alpha: float = 0.8
     per_beta0: float = 0.4
@@ -113,6 +116,7 @@ AGENT_LABELS = {
     "per": "DQN + PER",
     "incident": "DQN incident-aware",
     "stratified": "Category-based DQN replay (pure)",
+    "dqnL": "DQN-L (replay uniforme)",
 }
 EXP_LABELS = {
     "normal_traffic": "Trafic normal",

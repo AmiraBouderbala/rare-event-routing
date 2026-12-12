@@ -27,6 +27,7 @@ from gymnasium import spaces
 
 from config import Config, CFG
 from environment.incidents import CATEGORIES, CAT_INDEX
+from environment.features import l_block
 from environment.network import Topology, generate_topology
 from environment.simulator import NetworkSimulator, Scenario
 
@@ -41,7 +42,7 @@ class RoutingEnv(gym.Env):
         self.scenario = scenario
         self.sim = NetworkSimulator(self.topo, cfg)
         self.N = cfg.max_topology_nodes
-        self.obs_dim = 10 * self.N + 2
+        self.obs_dim = 10 * self.N + 2 + (self.N * len(cfg.l_features) if cfg.use_L else 0)
         self.observation_space = spaces.Box(0.0, 2.0, shape=(self.obs_dim,), dtype=np.float32)
         self.action_space = spaces.Discrete(self.N)
         n, G = self.topo.n, self.topo.graph
@@ -97,6 +98,8 @@ class RoutingEnv(gym.Env):
         obs[9 * N:10 * N] = frac
         obs[10 * N] = (p.max_hops - p.hops) / p.max_hops
         obs[10 * N + 1] = 1.0 if inc.peak_active(t) else 0.0
+        if cfg.use_L:
+            obs[10 * N + 2:] = l_block(sim, c, d, t, cfg, dl, dn)
         return obs
 
     # ------------------------------------------------------------------ boucle
