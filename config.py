@@ -50,6 +50,7 @@ class Config:
     max_simultaneous_failures: int = 2
     overload_duration_ms: tuple = (40.0, 90.0)
     max_simultaneous_overloads: int = 1
+    target_power: float = 2.0             # injection "ciblée" : poids d'un lien = betweenness ** target_power
     detection_delay_ms: float = 5.0       # délai de convergence du routage "global" après une panne
                                           # (plus court chemin recalculé + infos globales de l'état DQN)
 
@@ -87,6 +88,21 @@ class Config:
 
 
 CFG = Config()
+
+# ---------------------------------------------------------------------- Injection de pannes à l'ENTRAÎNEMENT
+# Chaque profil modifie uniquement la génération des pannes pendant l'entraînement (jamais l'évaluation).
+#   rate_mult / rate_mult_end : multiplicateur des taux de pannes de liens et de nœuds (début -> fin d'entraînement)
+#   duration                  : intervalle des durées de panne (ms) ; None = valeur de CFG.failure_duration_ms
+#   max_sim                   : pannes simultanées max (liens, et nœuds) ; None = CFG.max_simultaneous_failures
+#   target                    : "uniform" | "central" (liens tirés en priorité selon la betweenness, groupe A seulement)
+# Les niveaux freq / multi / target s'appuient sur "freq" pour isoler l'effet de chaque modification.
+BOOST_PROFILES = {
+    "base":        dict(rate_mult=1.0, rate_mult_end=None, duration=None, max_sim=None, target="uniform"),
+    "freq":        dict(rate_mult=2.5, rate_mult_end=None, duration=(20.0, 120.0), max_sim=None, target="uniform"),
+    "multi":       dict(rate_mult=2.5, rate_mult_end=None, duration=(20.0, 120.0), max_sim=3, target="uniform"),
+    "target":      dict(rate_mult=2.5, rate_mult_end=None, duration=(20.0, 120.0), max_sim=None, target="central"),
+    "progressive": dict(rate_mult=1.0, rate_mult_end=3.0, duration=(20.0, 120.0), max_sim=None, target="uniform"),
+}
 
 AGENT_LABELS = {
     "shortest_path": "Plus court chemin (recalculé)",

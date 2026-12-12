@@ -83,3 +83,31 @@ nombre de sauts. `evaluate.py` affiche aussi la différence appariée (par grain
 - Tout tourne sur CPU. Les temps d'entraînement dépendent de la machine ; réduire `--episodes` pour un essai.
 - Les valeurs de `config.py` (débits, taux d'incidents, facteur de surcharge) ont été choisies pour qu'un trafic normal soit sans perte
   et que les incidents provoquent des pertes mesurables avec le plus court chemin ; à ajuster selon votre énoncé.
+
+## Extension : injection de pannes à l'entraînement (sujet 3, piste « provoquer plus de pannes »)
+
+Idée : au lieu de laisser les pannes rares à l'entraînement, on en génère davantage (inspiré de Makiyah 2026, FRRL 2025,
+Song 2025 — adaptation, pas reproduction). **Seule la génération des pannes d'entraînement change** ; les 6 scénarios
+d'évaluation, la topologie, les graines et les hyper-paramètres du DQN restent identiques. Sans option `--boost`, le code
+se comporte exactement comme avant.
+
+Profils (`config.BOOST_PROFILES`) :
+
+| Profil | Modification par rapport au précédent |
+|---|---|
+| `base` | taux actuels |
+| `freq` | taux de pannes de liens et de nœuds ×2,5 ; durées 20–120 ms (au lieu de 40–90) |
+| `multi` | `freq` + jusqu'à 3 pannes simultanées (au lieu de 2) |
+| `target` | `freq` + liens tirés avec probabilité ∝ betweenness² (groupe A uniquement) |
+| `progressive` | taux ×1 → ×3 au fil de l'entraînement, durées 20–120 ms (option) |
+
+```bash
+python check_injection.py                                   # vérifie ce que chaque profil injecte (sans torch)
+python run_boost.py --quick                                 # test rapide (15 épisodes, 1 graine)
+python run_boost.py --boosts base freq multi target --seeds 0 1 2    # entraînement complet (agent incident-aware)
+python evaluate_boost.py                                    # évaluation + comparaison vs base
+```
+
+Sorties : `results/models/<agent>_<profil>_s<graine>.pt` (les modèles d'origine ne sont pas écrasés),
+`results/metrics/injection_counts.csv`, `boost_summary.csv`, `boost_hypothesis.json`, `results/figures/boost_comparaison.png`.
+Garde-fou : à l'entraînement, une erreur est levée si une panne touche un lien/nœud du groupe B.
