@@ -73,9 +73,9 @@ class Config:
     eps_end: float = 0.05
     eps_decay_frac: float = 0.5           # fraction des épisodes pendant laquelle epsilon décroît
     # PER
-    per_alpha: float = 0.6
+    per_alpha: float = 0.8
     per_beta0: float = 0.4
-    per_eps: float = 1e-3
+    per_eps: float = 1e-5
     # Replay "conscient des incidents" : part de chaque catégorie dans un mini-lot
     category_weights: dict = field(default_factory=lambda: {
         "normal": 0.30, "peak": 0.15, "link_fail": 0.20, "node_fail": 0.20, "overload": 0.15})
