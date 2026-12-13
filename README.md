@@ -16,7 +16,7 @@ routage DQN pendant les événements rares par rapport au replay uniforme.
 | **DQN + PER** (`per`) | Prioritized Experience Replay, un seul tampon |
 | **Incident-aware** (`incident`) | Les deux ensemble : un tampon PER par catégorie, quotas par catégorie dans chaque lot |
 | **Incident-aware + multi** | Incident-aware entraîné avec l'injection de pannes du profil `multi` (collègue, voir plus bas) |
-| **DQN-L** (`dqnL`) | DQN avec un bloc de variables supplémentaires sur les voisins à 2 sauts dans l'état (voir plus bas) |
+| **DQN-L** (`dqnL`) | DQN avec un bloc de variables supplémentaires sur les voisins à 2 sauts dans l'état (voir « Méthode DQN-L ») |
 
 Catégories d'incident (priorité décroissante en cas de chevauchement) : `node_fail > link_fail > overload > peak > normal`.
 
@@ -40,8 +40,8 @@ Windows/conda : en cas d'erreur OpenMP (`libiomp5md.dll`) à la fin de `evaluate
 | 2. Réglage des proportions du replay par catégorie | `tune_proportions.py` (grille), `tune_adaptive.py` (recherche adaptative), `plot_tuning.py` | `results/models/tuning/`, `stratified_best_props.json`, `stratified.pt`, `figures/choix_proportions.png` |
 | 3. Valeurs optimales + réentraînement final | `final_config.py`, `train_final.py` | `per_final_s*.pt`, `incident_final_s*.pt`, `incident_multi_final_s*.pt` |
 | 4. Injection de pannes à l'entraînement (collègue) | `check_injection.py`, `run_boost.py`, `evaluate_boost.py` | `<agent>_<profil>_s*.pt`, `boost_*` |
-| 5. DQN-L | `train_L.py` | `dqnL_s*.pt` |
-| 6. Comparaison globale | `evaluate_all.py` | `results/metrics/<out>/`, `results/figures/<out>/` |
+| 5. Méthode DQN-L | `train_L.py` | `dqnL_s*.pt` |
+| 6. Comparaison globale de toutes les méthodes | `evaluate_all.py` | `results/metrics/final/`, `results/figures/final/` |
 
 ### 2. Réglage des proportions
 
@@ -67,15 +67,17 @@ Les anciens modèles ne sont jamais écrasés (`<nom>_s<graine>.pt`). Valeurs ut
 
 ### 6. Comparaison globale
 
+Toutes les méthodes sont évaluées ensemble, dans les mêmes conditions (mêmes épisodes de test, mêmes incidents) :
 ```bash
-python evaluate_all.py --only uniform stratified per_final incident_final incident_multi_final --out final
-python evaluate_all.py --only uniform stratified per_final incident_final incident_multi_final dqnL --out final_L
+python evaluate_all.py --only uniform stratified per_final incident_final incident_multi_final dqnL --out final
 python evaluate_all.py --ref uniform --out toutes_versions        # sans --only : charge tous les modèles de results/models/
 ```
+- Le plus court chemin est toujours inclus (baseline classique, sans fichier modèle).
 - Les modèles `..._s0`, `..._s1`… sont fusionnés en un groupe (moyenne sur les graines d'entraînement) ; les valeurs par graine sont dans `per_seed.csv`.
 - Le dossier `--out` sépare les résultats (`results/metrics/<out>/`, `results/figures/<out>/`).
 - Les graines d'évaluation sont celles de `evaluate.py` (10000+) : les résultats des modèles communs sont identiques.
-- Sorties : `summary.csv|json`, `differences_vs_<réf>.json` (différences appariées par graine, IC à 95 % par bootstrap), `comparaison_globale_tous.png`, `metrique_*.png`, `generalisation_vus_vs_non_vus.png`, `chronologie_*.png`.
+- Sorties : `summary.csv|json`, `differences_vs_<réf>.json` (différences appariées par graine, IC à 95 % par bootstrap, référence `incident_final` par défaut,
+  changer avec `--ref`), `comparaison_globale_tous.png`, `metrique_*.png`, `generalisation_vus_vs_non_vus.png`, `chronologie_*.png`.
 
 ## Architecture
 
@@ -127,6 +129,20 @@ results/  report/
 - **Incident-aware** : replay par catégorie + PER dans chaque catégorie, avec poids d'importance corrigeant les quotas et les priorités.
   Les quotas sont `category_weights` dans `config.py` (réglés par `train.py --props` ou `final_config.py`).
 
+## Méthode DQN-L
+
+Bloc de variables **L** ajouté à l'état : pour chaque voisin v en service du nœud courant, `cap` (capacité du lien, rapportée à la
+plus grande bande passante disponible), `nbr_q_mean` et `nbr_q_max` (moyenne et maximum du remplissage des files des liens sortants de v).
+L'état passe de 202 à 262 entrées. Activation : `use_L=True` dans `Config` (désactivé par défaut : l'état est alors identique à celui des
+autres modèles) ; calcul dans `environment/features.py`, utilisé à l'entraînement par l'environnement et à l'évaluation par `LDQNPolicy`.
+Même DQN, mêmes hyper-paramètres, même mélange d'épisodes et replay uniforme que le DQN uniforme : seul l'état change.
+
+```bash
+python train_L.py --quick          # test ; supprimer ensuite results/models/dqnL_s0.pt
+python train_L.py --seeds 0 1 2    # option : --kind incident pour combiner avec un autre replay
+```
+L'évaluation se fait avec les autres méthodes, dans la comparaison globale (section 6).
+
 ## Protocole et graines
 
 | Usage | Graines |
@@ -150,7 +166,7 @@ nombre de sauts. Les comparaisons de politiques utilisent des différences appar
 
 ## Résultats (modèles finaux, 1 graine d'entraînement, 20 épisodes de test)
 
-Source : `results/metrics/final/summary.csv`. PDR en %, perte pendant incidents en % (plus bas = mieux).
+Source : `results/metrics/final/summary.csv` (comparaison globale, section 6). PDR en %, perte pendant incidents en % (plus bas = mieux).
 
 | Politique | Combiné : PDR | Combiné : perte incidents | Pannes non vues : PDR | Pannes non vues : perte incidents |
 |---|---|---|---|---|
@@ -160,14 +176,14 @@ Source : `results/metrics/final/summary.csv`. PDR en %, perte pendant incidents 
 | DQN + PER (optimisé) | 97.50 | 3.18 | 96.04 | 5.14 |
 | Incident-aware (optimisé) | 95.74 | 5.56 | 94.63 | 7.02 |
 | Incident-aware + multi | 98.11 | 2.30 | 97.14 | 3.53 |
-
-DQN-L : voir `results/metrics/final_L/summary.csv`.
+| DQN-L | à remplir | à remplir | à remplir | à remplir |
 
 Lecture :
 - Les DQN battent le plus court chemin sous congestion (pics, combiné, pannes non vues), qui ne voit pas les files d'attente.
 - Le replay par catégorie sans priorités est le plus régulier ; l'incident-aware optimisé fait moins bien que le DQN uniforme sur 4 scénarios sur 5.
   L'hypothèse de départ n'est donc **pas confirmée** avec ces modèles finaux.
 - Le temps de récupération reste meilleur pour le plus court chemin sur les pannes non vues, et plus long pour les variantes avec PER sur les pannes de liens.
+- DQN-L se compare directement au DQN uniforme (même DQN et même replay, seul l'état change) : voir sa ligne dans le tableau.
 
 Limites : un seul entraînement par modèle (les IC ne couvrent que la variabilité des épisodes de test), une seule topologie, proportions et
 paramètres PER réglés séparément puis combinés, réglage fait sur une graine de validation. Répéter avec `--seeds 0 1 2` pour des conclusions fermes.
@@ -197,20 +213,6 @@ python evaluate_boost.py                                              # évaluat
 Modèles : `results/models/<agent>_<profil>[_<tag>]_s<graine>.pt` ; sorties : `boost_summary.csv`, `boost_hypothesis.json`,
 `figures/boost_comparaison.png`. Garde-fou : à l'entraînement, une erreur est levée si une panne touche un lien/nœud du groupe B.
 Comparer un modèle boost à `incident` mesure l'effet de l'exposition aux pannes à l'entraînement, pas celui du replay.
-
-## Extension : DQN-L
-
-Bloc de variables **L** ajouté à l'état : pour chaque voisin v en service du nœud courant, `cap` (capacité du lien, rapportée à la
-plus grande bande passante disponible), `nbr_q_mean` et `nbr_q_max` (moyenne et maximum du remplissage des files des liens sortants de v).
-L'état passe de 202 à 262 entrées. Activation : `use_L=True` dans `Config` (désactivé par défaut : l'état est alors identique à celui des
-autres modèles) ; calcul dans `environment/features.py`, utilisé à l'entraînement par l'environnement et à l'évaluation par `LDQNPolicy`.
-Même DQN, mêmes hyper-paramètres, même mélange d'épisodes et replay uniforme : seul l'état change.
-
-```bash
-python train_L.py --quick          # test ; supprimer ensuite results/models/dqnL_s0.pt
-python train_L.py --seeds 0 1 2    # option : --kind incident pour combiner avec un autre replay
-python evaluate_all.py --only uniform stratified per_final incident_final incident_multi_final dqnL --out final_L
-```
 
 ## Modèles dans `results/models/`
 
